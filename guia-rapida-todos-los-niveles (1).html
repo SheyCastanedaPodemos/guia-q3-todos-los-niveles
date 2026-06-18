@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía rápida — Define tus objetivos Q3 · Todos los niveles</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #1a1a1a;
+    background: #f5f5f3;
+  }
+
+  .hero {
+    background: #1A3C2E;
+    padding: 2rem 2rem 1.75rem;
+  }
+  .hero-inner { max-width: 680px; margin: 0 auto; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    color: #9FE1CB;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 0.85rem;
+  }
+  .hero h1 {
+    font-size: 22px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+  .hero p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+  }
+
+  .progress-bar {
+    background: #1A3C2E;
+    padding: 0 2rem 1.5rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  }
+  .progress-inner { max-width: 680px; margin: 0 auto; display: flex; gap: 8px; }
+  .prog-step {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.15s;
+    border: 0.5px solid transparent;
+  }
+  .prog-step.active { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); }
+  .prog-step:hover { background: rgba(255,255,255,0.07); }
+  .prog-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    color: #9FE1CB;
+    font-size: 11px;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .prog-step.active .prog-num { background: #1D9E75; color: #fff; }
+  .prog-label { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.3; }
+  .prog-step.active .prog-label { color: rgba(255,255,255,0.9); }
+
+  .main { max-width: 680px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0F6E56;
+    margin-bottom: 0.6rem;
+  }
+  .section h2 {
+    font-size: 20px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+  }
+  .section .subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .concept-box {
+    background: #fff;
+    border: 0.5px solid #d8d8d4;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .concept-box h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .concept-box h3 i { color: #1D9E75; font-size: 18px; }
+  .concept-box p { font-size: 14px; color: #444; line-height: 1.6; }
+
+  .formula-box {
+    background: #E1F5EE;
+    border: 0.5px solid #5DCAA5;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    text-align: center;
+  }
+  .formula-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #0F6E56; margin-bottom: 0.5rem; font-weight: 500; }
+  .formula {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #085041;
+  }
+  .formula-part {
+    background: #fff;
+    border: 0.5px solid #5DCAA5;
+    border-radius: 6px;
+    padding: 4px 10px;
+    color: #0F6E56;
+  }
+  .formula-sep { color: #5DCAA5; font-size: 16px; }
+
+  .examples { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.25rem; }
+  @media (max-width: 500px) { .examples { grid-template-columns: 1fr; } }
+
+  .example-card {
+    border-radius: 10px;
+    padding: 1rem;
+    border: 0.5px solid;
+  }
+  .example-card.good { background: #EAF3DE; border-color: #97C459; }
+  .example-card.bad { background: #FCEBEB; border-color: #F09595; }
+  .example-card .ex-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+  .example-card.good .ex-label { color: #3B6D11; }
+  .example-card.bad .ex-label { color: #A32D2D; }
+  .example-card .ex-label i { font-size: 14px; }
+  .example-card p { font-size: 13px; line-height: 1.55; }
+  .example-card.good p { color: #27500A; }
+  .example-card.bad p { color: #791F1F; }
+  .example-card .ex-reason {
+    margin-top: 0.5rem;
+    font-size: 12px;
+    font-style: italic;
+  }
+  .example-card.good .ex-reason { color: #3B6D11; }
+  .example-card.bad .ex-reason { color: #A32D2D; }
+
+  .ranges-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ranges-title i { color: #1D9E75; font-size: 16px; }
+
+  .ranges-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 0.5rem; }
+  @media (max-width: 480px) { .ranges-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .range-card {
+    border-radius: 8px;
+    padding: 0.75rem 0.875rem;
+    border: 0.5px solid;
+  }
+  .range-card.sobresaliente { background: #EAF3DE; border-color: #97C459; }
+  .range-card.esperado      { background: #E1F5EE; border-color: #5DCAA5; }
+  .range-card.deficiente    { background: #FAEEDA; border-color: #FAC775; }
+  .range-card.cero          { background: #FCEBEB; border-color: #F09595; }
+
+  .range-name {
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 3px;
+  }
+  .range-card.sobresaliente .range-name { color: #27500A; }
+  .range-card.esperado .range-name      { color: #085041; }
+  .range-card.deficiente .range-name    { color: #633806; }
+  .range-card.cero .range-name          { color: #791F1F; }
+
+  .range-desc { font-size: 11px; line-height: 1.4; }
+  .range-card.sobresaliente .range-desc { color: #3B6D11; }
+  .range-card.esperado .range-desc      { color: #0F6E56; }
+  .range-card.deficiente .range-desc    { color: #854F0B; }
+  .range-card.cero .range-desc          { color: #A32D2D; }
+
+  .range-example {
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 6px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+  .range-card.sobresaliente .range-example { background: #C0DD97; color: #173404; }
+  .range-card.esperado .range-example      { background: #9FE1CB; color: #04342C; }
+  .range-card.deficiente .range-example    { background: #FAC775; color: #412402; }
+  .range-card.cero .range-example          { background: #F7C1C1; color: #501313; }
+
+  .ranges-note { font-size: 12px; color: #888; font-style: italic; }
+
+  .divider { border: none; border-top: 0.5px solid #e0e0da; margin: 1.75rem 0; }
+
+  .profile-card {
+    background: #fff;
+    border: 0.5px solid #d8d8d4;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .profile-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.875rem;
+    border-bottom: 0.5px solid #ebebea;
+  }
+  .profile-badge {
+    background: #1A3C2E;
+    color: #9FE1CB;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .profile-title { font-size: 14px; font-weight: 500; color: #1a1a1a; }
+  .profile-sub   { font-size: 12px; color: #888; }
+
+  .needs-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .need-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .need-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #E1F5EE;
+    color: #0F6E56;
+    font-size: 11px;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .need-content {}
+  .need-title { font-size: 13px; font-weight: 500; color: #1a1a1a; margin-bottom: 2px; }
+  .need-desc  { font-size: 13px; color: #555; line-height: 1.5; }
+
+  .baseline-box {
+    background: #F7F7F5;
+    border: 0.5px solid #d8d8d4;
+    border-left: 3px solid #1D9E75;
+    border-radius: 0 8px 8px 0;
+    padding: 0.875rem 1rem;
+    margin-top: 0.75rem;
+    font-size: 13px;
+    color: #444;
+    line-height: 1.55;
+  }
+  .baseline-box strong { color: #085041; font-weight: 500; }
+
+  .checklist-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .checklist-title i { color: #1D9E75; font-size: 18px; }
+
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0.875rem 1rem;
+    background: #fff;
+    border: 0.5px solid #d8d8d4;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .check-item:hover { border-color: #5DCAA5; }
+  .check-item.checked { background: #E1F5EE; border-color: #5DCAA5; }
+
+  .check-item input[type="checkbox"] { display: none; }
+  .check-box {
+    width: 20px; height: 20px;
+    border-radius: 5px;
+    border: 1.5px solid #c8c8c4;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.15s;
+  }
+  .check-item.checked .check-box { background: #1D9E75; border-color: #1D9E75; }
+  .check-box i { color: #fff; font-size: 13px; display: none; }
+  .check-item.checked .check-box i { display: block; }
+
+  .check-text { font-size: 13px; color: #333; line-height: 1.5; }
+  .check-item.checked .check-text { color: #0F6E56; }
+
+  .progress-counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    background: #E1F5EE;
+    border-radius: 8px;
+    border: 0.5px solid #5DCAA5;
+  }
+  .counter-text { font-size: 13px; color: #0F6E56; font-weight: 500; }
+  .counter-bar-wrap { width: 120px; height: 6px; background: rgba(29,158,117,0.2); border-radius: 3px; overflow: hidden; }
+  .counter-bar { height: 100%; background: #1D9E75; border-radius: 3px; transition: width 0.3s; }
+
+  .agent-cta {
+    background: #1A3C2E;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .agent-cta-left {}
+  .agent-cta-left p { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 2px; }
+  .agent-cta-left strong { font-size: 14px; font-weight: 500; color: #fff; display: block; }
+  .agent-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #1D9E75;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 18px;
+    border-radius: 7px;
+    white-space: nowrap;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  .agent-btn:hover { background: #0F6E56; }
+
+  .nav-btns {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    gap: 10px;
+  }
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 0.5px solid #d8d8d4;
+    background: #fff;
+    color: #333;
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover { border-color: #1D9E75; color: #0F6E56; }
+  .nav-btn.primary {
+    background: #1A3C2E;
+    color: #fff;
+    border-color: #1A3C2E;
+  }
+  .nav-btn.primary:hover { background: #0F6E56; border-color: #0F6E56; }
+  .nav-btn:disabled { opacity: 0.4; pointer-events: none; }
+
+  .success-state {
+    display: none;
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+  .success-state.visible { display: block; }
+  .success-icon {
+    width: 56px; height: 56px;
+    background: #E1F5EE;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+  }
+  .success-icon i { color: #0F6E56; font-size: 28px; }
+  .success-state h3 { font-size: 18px; font-weight: 500; color: #1a1a1a; margin-bottom: 0.5rem; }
+  .success-state p { font-size: 14px; color: #666; margin-bottom: 1.5rem; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Q3 2026 · Tercer trimestre</div>
+    <h1>Define tus objetivos para el Q3</h1>
+    <p>Guía para todos los socios de La Cima: directivos, mandos medios, coordinadores, especialistas, analistas y auxiliares. Todo lo que necesitas en dos pasos.</p>
+  </div>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-inner">
+    <div class="prog-step active" id="nav1" onclick="goTo(1)">
+      <div class="prog-num">1</div>
+      <div class="prog-label">Cómo redactar un Resultado Clave</div>
+    </div>
+    <div class="prog-step" id="nav2" onclick="goTo(2)">
+      <div class="prog-num">2</div>
+      <div class="prog-label">Qué necesitas definir y checklist</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- SECCION 1 -->
+  <div class="section active" id="sec1">
+    <div class="section-label">Paso 1 de 2</div>
+    <h2>Qué es un Resultado Clave y cómo se redacta</h2>
+    <p class="subtitle">Un Resultado Clave (KR, por sus siglas en inglés) mide qué lograste al final del trimestre, no qué hiciste durante el trimestre. Esa es la diferencia más importante.</p>
+
+    <div class="concept-box">
+      <h3><i class="ti ti-bulb" aria-hidden="true"></i> La diferencia que importa</h3>
+      <p>Los indicadores anteriores medían <strong>actividades</strong>: cuántas reuniones tuviste, cuántos reportes generaste, si cumpliste con ciertos procesos. Un Resultado Clave mide el <strong>impacto</strong> de tu trabajo: qué mejoró, qué creció, qué se redujo gracias a lo que hiciste.</p>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-label">Fórmula para redactar un Resultado Clave</div>
+      <div class="formula">
+        <span class="formula-part">Verbo de resultado</span>
+        <span class="formula-sep">+</span>
+        <span class="formula-part">Métrica</span>
+        <span class="formula-sep">+</span>
+        <span class="formula-part">Valor meta</span>
+        <span class="formula-sep">+</span>
+        <span class="formula-part">Fecha de corte</span>
+      </div>
+    </div>
+
+    <div class="examples">
+      <div class="example-card good">
+        <div class="ex-label">
+          <i class="ti ti-check" aria-hidden="true"></i>
+          Correcto
+        </div>
+        <p>"Reducir el tiempo de resolución de tickets de 48 horas a 24 horas al 25 de septiembre."</p>
+        <p class="ex-reason">Tiene verbo de resultado, métrica, valor meta y fecha.</p>
+      </div>
+      <div class="example-card bad">
+        <div class="ex-label">
+          <i class="ti ti-x" aria-hidden="true"></i>
+          Incorrecto
+        </div>
+        <p>"Apoyar en la resolución de tickets durante el trimestre."</p>
+        <p class="ex-reason">Describe una actividad. No tiene métrica ni meta medible.</p>
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <h3><i class="ti ti-alert-circle" aria-hidden="true"></i> Señales de que describes una actividad y no un resultado</h3>
+      <p>Si tu indicador empieza con alguna de estas palabras, probablemente sea una actividad:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:0.75rem;">
+        <span style="background:#FCEBEB;color:#A32D2D;font-size:12px;font-weight:500;padding:3px 10px;border-radius:6px;border:0.5px solid #F09595;">Realizar</span>
+        <span style="background:#FCEBEB;color:#A32D2D;font-size:12px;font-weight:500;padding:3px 10px;border-radius:6px;border:0.5px solid #F09595;">Apoyar en</span>
+        <span style="background:#FCEBEB;color:#A32D2D;font-size:12px;font-weight:500;padding:3px 10px;border-radius:6px;border:0.5px solid #F09595;">Dar seguimiento</span>
+        <span style="background:#FCEBEB;color:#A32D2D;font-size:12px;font-weight:500;padding:3px 10px;border-radius:6px;border:0.5px solid #F09595;">Ejecutar</span>
+        <span style="background:#FCEBEB;color:#A32D2D;font-size:12px;font-weight:500;padding:3px 10px;border-radius:6px;border:0.5px solid #F09595;">Participar en</span>
+        <span style="background:#FCEBEB;color:#A32D2D;font-size:12px;font-weight:500;padding:3px 10px;border-radius:6px;border:0.5px solid #F09595;">Generar reportes</span>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="ranges-title">
+      <i class="ti ti-adjustments-horizontal" aria-hidden="true"></i>
+      Los rangos de clasificación
+    </div>
+    <p style="font-size:14px;color:#555;margin-bottom:1rem;line-height:1.6;">Para cada Resultado Clave debes definir cuatro rangos sin que se traslapen entre sí. El nivel <strong>Esperado</strong> contiene la meta principal.</p>
+
+    <div class="ranges-grid">
+      <div class="range-card sobresaliente">
+        <div class="range-name">Sobresaliente</div>
+        <div class="range-desc">Supera las expectativas. Agrega valor por encima de la meta.</div>
+        <span class="range-example">Ej: &lt; 20 h</span>
+      </div>
+      <div class="range-card esperado">
+        <div class="range-name">Esperado</div>
+        <div class="range-desc">Cumple la meta. La meta es el límite superior de este rango.</div>
+        <span class="range-example">Ej: 20–24 h</span>
+      </div>
+      <div class="range-card deficiente">
+        <div class="range-name">Deficiente</div>
+        <div class="range-desc">Debajo del mínimo aceptable. Requiere atención.</div>
+        <span class="range-example">Ej: 25–30 h</span>
+      </div>
+      <div class="range-card cero">
+        <div class="range-name">Cero</div>
+        <div class="range-desc">Resultado inaceptable. Alto riesgo para el área.</div>
+        <span class="range-example">Ej: &gt; 30 h</span>
+      </div>
+    </div>
+    <p class="ranges-note" style="margin-top:0.75rem;">Los rangos no deben traslaparse. Si el Esperado termina en 24 h, el Deficiente debe empezar en 25 h.</p>
+
+    <div class="nav-btns">
+      <button class="nav-btn" disabled><i class="ti ti-arrow-left" aria-hidden="true"></i> Anterior</button>
+      <button class="nav-btn primary" onclick="goTo(2)">Siguiente <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <!-- SECCION 2 -->
+  <div class="section" id="sec2">
+    <div class="section-label">Paso 2 de 2</div>
+    <h2>Qué necesitas definir según tu puesto</h2>
+    <p class="subtitle">El número y tipo de indicadores que defines depende del tipo de trabajo que haces. Identifica tu nivel y revisa qué necesitas entregar antes del 3 de julio.</p>
+
+    <div class="profile-card">
+      <div class="profile-header">
+        <div>
+          <div class="profile-title">Directivos y mandos medios</div>
+          <div class="profile-sub">Directores y Gerentes · Niveles N9–N15</div>
+        </div>
+        <div class="profile-badge">N9–N15</div>
+      </div>
+      <ul class="needs-list">
+        <li class="need-item">
+          <div class="need-num">1</div>
+          <div class="need-content">
+            <div class="need-title">Define los Objetivos Estratégicos de tu dirección</div>
+            <div class="need-desc">Derivados de las prioridades que comunicó Dirección General. Cada objetivo debe describir un estado deseado para tu área al cierre del trimestre, no una actividad.</div>
+          </div>
+        </li>
+        <li class="need-item">
+          <div class="need-num">2</div>
+          <div class="need-content">
+            <div class="need-title">Valida los Objetivos de Área de tu equipo</div>
+            <div class="need-desc">Tus gerentes y líderes de área deben derivar sus objetivos de los tuyos. Es tu responsabilidad validarlos antes de que cierren la definición.</div>
+          </div>
+        </li>
+        <li class="need-item">
+          <div class="need-num">3</div>
+          <div class="need-content">
+            <div class="need-title">Mínimo 5 Resultados Clave propios</div>
+            <div class="need-desc">1 de colaboración entre áreas + 1 de desarrollo personal (obligatorio) + 3 de negocio (crecimiento, eficiencia o transformación). Sin indicador de piso operativo (Baseline) para este nivel.</div>
+          </div>
+        </li>
+        <li class="need-item">
+          <div class="need-num">4</div>
+          <div class="need-content">
+            <div class="need-title">Valida los Resultados Clave de cada persona a tu cargo</div>
+            <div class="need-desc">Ningún socio de tu equipo puede cerrar la definición sin tu validación. Asegúrate de que sus KRs describan resultados (no actividades) y estén alineados a tus objetivos.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-header">
+        <div>
+          <div class="profile-title">Puestos de coordinación</div>
+          <div class="profile-sub">Coordinadores · Niveles N7–N8</div>
+        </div>
+        <div class="profile-badge">N7–N8</div>
+      </div>
+      <ul class="needs-list">
+        <li class="need-item">
+          <div class="need-num">1</div>
+          <div class="need-content">
+            <div class="need-title">Un Resultado Clave de colaboración</div>
+            <div class="need-desc">Un logro que depende del trabajo conjunto con otra área o equipo.</div>
+          </div>
+        </li>
+        <li class="need-item">
+          <div class="need-num">2</div>
+          <div class="need-content">
+            <div class="need-title">Un Resultado Clave de desarrollo personal (obligatorio)</div>
+            <div class="need-desc">Un logro relacionado con el crecimiento de tus capacidades este trimestre.</div>
+          </div>
+        </li>
+        <li class="need-item">
+          <div class="need-num">3</div>
+          <div class="need-content">
+            <div class="need-title">Uno o dos Resultados Clave de negocio</div>
+            <div class="need-desc">Crecimiento, eficiencia o transformación en tu área. Tu líder te indica el tipo de contribución que necesita de ti este Q.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-header">
+        <div>
+          <div class="profile-title">Puestos con operación diaria recurrente</div>
+          <div class="profile-sub">Especialistas, Analistas y Auxiliares · Niveles N1–N6</div>
+        </div>
+        <div class="profile-badge">N1–N6</div>
+      </div>
+      <ul class="needs-list">
+        <li class="need-item">
+          <div class="need-num">1</div>
+          <div class="need-content">
+            <div class="need-title">Un indicador de piso operativo (Baseline)</div>
+            <div class="need-desc">Mide la operación diaria mínima esperada de tu puesto. Es estable: no cambia cada trimestre.</div>
+            <div class="baseline-box"><strong>¿Qué va aquí?</strong> Lo que tu puesto siempre debe garantizar para que la operación no se detenga. No proyectos, no iniciativas — la rutina crítica de tu rol. Tu líder lo valida.</div>
+          </div>
+        </li>
+        <li class="need-item">
+          <div class="need-num">2</div>
+          <div class="need-content">
+            <div class="need-title">Un Resultado Clave de eficiencia o contribución al equipo</div>
+            <div class="need-desc">Un logro estratégico que mejora cómo trabajas o cómo contribuyes a los resultados de tu área este trimestre.</div>
+          </div>
+        </li>
+        <li class="need-item">
+          <div class="need-num">3</div>
+          <div class="need-content">
+            <div class="need-title">Un Resultado Clave de desarrollo personal (obligatorio para todos)</div>
+            <div class="need-desc">Un logro relacionado con el crecimiento de tus capacidades, conocimientos o habilidades durante el Q3.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <hr class="divider">
+
+    <div class="checklist-title">
+      <i class="ti ti-clipboard-check" aria-hidden="true"></i>
+      Checklist antes de enviarle a tu líder
+    </div>
+    <p style="font-size:14px;color:#555;margin-bottom:1rem;">Revisa cada punto antes de compartir tus indicadores. Toca cada uno para marcarlo.</p>
+
+    <div class="progress-counter" id="progressCounter">
+      <span class="counter-text" id="counterText">0 de 4 completados</span>
+      <div class="counter-bar-wrap">
+        <div class="counter-bar" id="counterBar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <ul class="checklist">
+      <li class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="check-text"><strong>¿Mi Resultado Clave describe un resultado y no una actividad?</strong><br>Prueba: ¿puede alguien cumplirlo sin que realmente cambie algo en tu área?</div>
+      </li>
+      <li class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="check-text"><strong>¿Tiene una métrica clara y una fecha de corte?</strong><br>Prueba: ¿alguien más podría medirlo sin pedirte explicaciones?</div>
+      </li>
+      <li class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="check-text"><strong>¿Los rangos no se traslapan y el nivel Sobresaliente tiene un techo real?</strong><br>Prueba: ¿cada valor numérico cae en un solo rango sin ambigüedad?</div>
+      </li>
+      <li class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="check-text"><strong>¿Mi indicador de piso operativo (Baseline) refleja la operación diaria mínima de mi puesto?</strong><br>Aplica para especialistas, analistas y auxiliares (N1–N6). Prueba: ¿si no lo cumpliera, la operación de mi área se vería afectada?</div>
+      </li>
+      <li class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="check-text"><strong>Si eres directivo o gerente (N9–N15): ¿ya validaste los Resultados Clave de cada persona de tu equipo?</strong><br>Nadie puede cerrar su definición sin tu visto bueno. Asegúrate de validarlos antes del arranque del trimestre.</div>
+      </li>
+    </ul>
+
+    <div class="success-state" id="successState">
+      <div class="success-icon"><i class="ti ti-circle-check" aria-hidden="true"></i></div>
+      <h3>Lista para compartir con tu líder</h3>
+      <p>Tienes todo en orden. Compártele tus indicadores para que los valide antes del 3 de julio.</p>
+    </div>
+
+    <div class="agent-cta">
+      <div class="agent-cta-left">
+        <strong>¿Necesitas ayuda para redactar o validar tus indicadores?</strong>
+        <p>El agente IA está disponible para guiarte paso a paso y generar tus rangos.</p>
+      </div>
+      <a href="https://gemini.google.com/gem/1W7ICt3efe12XFaQRDFqCVti56BmkDe5j?usp=sharing" target="_blank" class="agent-btn">
+        <i class="ti ti-external-link" aria-hidden="true"></i>
+        Abrir el agente IA
+      </a>
+    </div>
+
+    <div class="nav-btns">
+      <button class="nav-btn" onclick="goTo(1)"><i class="ti ti-arrow-left" aria-hidden="true"></i> Anterior</button>
+      <span style="font-size:13px;color:#888;align-self:center;">Consulta a tu líder la fecha límite de tu ciclo</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function goTo(n) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.prog-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec' + n).classList.add('active');
+  document.getElementById('nav' + n).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleCheck(item) {
+  item.classList.toggle('checked');
+  updateCounter();
+}
+
+function updateCounter() {
+  const total = document.querySelectorAll('.check-item').length;
+  const done = document.querySelectorAll('.check-item.checked').length;
+  document.getElementById('counterText').textContent = done + ' de ' + total + ' completados';
+  document.getElementById('counterBar').style.width = (done / total * 100) + '%';
+  const success = document.getElementById('successState');
+  if (done === total) {
+    success.classList.add('visible');
+  } else {
+    success.classList.remove('visible');
+  }
+}
+</script>
+
+</body>
+</html>
